@@ -30,6 +30,7 @@ body.dark-theme {
 
 html {
     scroll-behavior: smooth;
+    overflow-x: hidden;
 }
 
 body {
@@ -37,6 +38,7 @@ body {
     color: var(--kolor-tekstu);
     background-color: var(--kolor-tla);
     line-height: 1.6;
+    overflow-x: hidden;
     transition: background-color 0.3s ease, color 0.3s ease; 
 }
 
@@ -46,7 +48,12 @@ h1, h2, h3 {
     text-transform: uppercase;
     letter-spacing: 1px;
     font-weight: 900;
+    overflow-wrap: break-word;
     transition: color 0.3s ease;
+}
+
+p {
+    overflow-wrap: break-word;
 }
 
 /* NAWIGACJA */
@@ -67,17 +74,20 @@ nav {
     align-items: center;
     max-width: 1200px;
     margin: 0 auto;
+    gap: 0.5rem;
 }
 
 nav h1 {
     margin-bottom: 0;
     color: var(--kolor-naglowkow);
+    white-space: nowrap;
 }
 
 .nav-controls {
     display: flex;
     align-items: center;
     gap: 1.5rem;
+    flex-shrink: 0;
 }
 
 .nav-links {
@@ -142,6 +152,7 @@ section h2 {
     font-size: 2.5rem;
     margin-bottom: 3rem;
     display: inline-block;
+    max-width: 100%;
     border-bottom: 4px solid var(--kolor-akcent);
     padding-bottom: 5px;
 }
@@ -305,6 +316,7 @@ section h2 {
 
 .form-grupa input, 
 .form-grupa textarea {
+    width: 100%;
     padding: 12px;
     border: 3px solid var(--kolor-obramowania);
     font-family: var(--czcionka-glowna);
@@ -481,6 +493,18 @@ footer {
 
 /* RESPONSYWNOŚĆ (URZĄDZENIA MOBILNE) */
 @media (max-width: 768px) {
+    header {
+        padding: 0.85rem 1rem;
+    }
+
+    nav h1 {
+        font-size: 1.35rem;
+    }
+
+    .nav-controls {
+        gap: 0.75rem;
+    }
+
     .nav-links {
         display: none;
         flex-direction: column;
@@ -509,13 +533,71 @@ footer {
     section {
         padding: 3rem 1rem;
     }
+
+    section h2 {
+        font-size: 1.75rem;
+        margin-bottom: 2rem;
+    }
+
+    #witam {
+        padding: 3rem 1.25rem;
+        margin-top: 1rem;
+        box-shadow: 4px 4px 0 var(--kolor-cienia);
+    }
+
+    #witam p {
+        font-size: 1rem;
+        margin-bottom: 1.75rem;
+    }
+
+    .btn {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+    }
+
+    .usluga-karta {
+        padding: 2rem 1.25rem;
+    }
     
     .kontakt-pojemnik {
         grid-template-columns: 1fr;
         gap: 2rem;
     }
     
-    #witam, #kontakt form, .dane-adresowe {
+    #kontakt form, .dane-adresowe {
+        padding: 2rem 1.25rem;
         box-shadow: 4px 4px 0 var(--kolor-cienia);
+    }
+
+    .faq-pytanie {
+        padding: 1.15rem;
+        font-size: 0.95rem;
+    }
+}
+
+/* BARDZO WĄSKIE EKRANY (NP. 290PX - 375PX) */
+@media (max-width: 400px) {
+    nav h1 {
+        font-size: 1.1rem;
+    }
+
+    #theme-btn {
+        width: 34px;
+        height: 34px;
+        font-size: 1rem;
+    }
+
+    section h2 {
+        font-size: 1.35rem;
+        letter-spacing: 0.5px;
+    }
+
+    #witam {
+        padding: 2.5rem 1rem;
+    }
+
+    .faq-pytanie {
+        padding: 1rem;
+        font-size: 0.85rem;
     }
 }
