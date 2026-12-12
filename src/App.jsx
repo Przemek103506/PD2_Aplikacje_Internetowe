@@ -5,6 +5,7 @@ import Services from './components/Services';
 import Realizations from './components/Realizations';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
+import Faq from './components/Faq';
 
 const SERVICES_DATA = [
   {
@@ -84,6 +85,33 @@ const CONTACT_INFO = {
   hoursSaturday: '08:00 - 12:00',
 };
 
+const FAQ_DATA = [
+  {
+    id: 1,
+    question: 'Ile kosztuje wstępna diagnoza usterki?',
+    answer:
+      'Podstawowa diagnoza sprzętu jest całkowicie bezpłatna, jeśli zdecydujesz się na naprawę w naszym serwisie. W przypadku rezygnacji po wycenie koszt diagnozy wynosi 50 zł.',
+  },
+  {
+    id: 2,
+    question: 'Czy moje dane na dysku są bezpieczne podczas naprawy?',
+    answer:
+      'Tak. Nie ingerujemy w prywatne pliki klienta, chyba że usługa dotyczy bezpośrednio odzyskiwania danych lub reinstalacji systemu — wtedy przed rozpoczęciem prac wykonujemy pełną kopię zapasową.',
+  },
+  {
+    id: 3,
+    question: 'Jaką gwarancję otrzymam na wykonaną usługę?',
+    answer:
+      'Na każdą naprawę oraz zamontowane nowe podzespoły udzielamy pisemnej gwarancji serwisowej na okres od 12 do 24 miesięcy.',
+  },
+  {
+    id: 4,
+    question: 'Jak szybko realizujecie standardowe naprawy?',
+    answer:
+      'Większość usterek (czyszczenie układu chłodzenia, wymiana dysku, instalacja systemu) realizujemy w ciągu 24–48 godzin. W przypadku konieczności sprowadzenia nietypowych części czas ten wynosi zwykle 3–5 dni roboczych.',
+  },
+];
+
 function App() {
   const [darkTheme, setDarkTheme] = useState(
     () => localStorage.getItem('motyw') === 'ciemny'
@@ -117,6 +145,8 @@ function App() {
         <Services services={SERVICES_DATA} />
 
         <Realizations items={REALIZATIONS_DATA} />
+
+        <Faq items={FAQ_DATA} />
 
         <Contact addressInfo={CONTACT_INFO} />
       </main>

@@ -13,6 +13,7 @@ function Header({ darkTheme, onToggleTheme }) {
           <li><a href="#witam" onClick={closeMenu}>Start</a></li>
           <li><a href="#uslugi" onClick={closeMenu}>Usługi</a></li>
           <li><a href="#realizacje" onClick={closeMenu}>Realizacje</a></li>
+          <li><a href="#faq" onClick={closeMenu}>FAQ</a></li>
           <li><a href="#kontakt" onClick={closeMenu}>Kontakt</a></li>
         </ul>
 

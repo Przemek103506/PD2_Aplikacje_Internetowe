@@ -421,6 +421,64 @@ footer {
     font-weight: bold;
 }
 
+/* SEKCJA FAQ */
+.faq-lista {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.faq-element {
+    background-color: var(--kolor-tla-elementu);
+    border: 3px solid var(--kolor-obramowania);
+    box-shadow: 6px 6px 0 var(--kolor-cienia);
+    transition: all 0.2s ease;
+}
+
+.faq-element.otwarty {
+    box-shadow: 6px 6px 0 var(--kolor-akcent);
+}
+
+.faq-pytanie {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    text-align: left;
+    font-family: var(--czcionka-glowna);
+    font-size: 1.05rem;
+    font-weight: 900;
+    text-transform: uppercase;
+    color: var(--kolor-naglowkow);
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.faq-pytanie:hover {
+    color: var(--kolor-akcent);
+}
+
+.faq-ikona {
+    font-size: 1.6rem;
+    font-weight: 900;
+    color: var(--kolor-akcent);
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.faq-odpowiedz {
+    padding: 1rem 1.5rem 1.5rem 1.5rem;
+    border-top: 2px dashed var(--kolor-obramowania);
+    color: var(--kolor-tekstu);
+    text-align: left;
+}
+
 /* RESPONSYWNOŚĆ (URZĄDZENIA MOBILNE) */
 @media (max-width: 768px) {
     .nav-links {
